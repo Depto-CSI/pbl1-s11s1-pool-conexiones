@@ -23,8 +23,7 @@ La guía del taller está en DocuPBL, en la pestaña **Taller** de la sesión.
 
 - Java 21 y Maven.
 - PostgreSQL 17 en `localhost:5432`, con Docker o instalado.
-- VS Code con la extensión [Database Client](https://marketplace.visualstudio.com/items?itemName=cweijan.vscode-database-client2) (no hace falta *Database Client JDBC*), u otro cliente de
-  PostgreSQL.
+- [DBeaver Community](https://dbeaver.io/download/) u otro cliente de PostgreSQL.
 
 ## Preparar la base
 
@@ -40,14 +39,12 @@ docker run --name pbl-tienda -e POSTGRES_USER=pbl -e POSTGRES_PASSWORD=pbl -p 54
 Otro día se arranca con `docker start pbl-tienda`. Si prefieres PostgreSQL instalado, usa ese
 servidor en el puerto 5432; su administrador es `postgres`.
 
-**2. Crear las bases.** En VS Code, panel **Database** de la extensión, pulsa **+**, elige
-**PostgreSQL** y conéctate a `localhost:5432`, base `postgres`, como administrador (`pbl`/`pbl` con
-Docker, `postgres` si lo instalaste). Pulsa **Open Query** y ejecuta las sentencias una por una
-(cursor en la línea y Ctrl+Enter, Cmd+Enter en macOS): `CREATE DATABASE` no puede ir junto con
-otras sentencias en una transacción.
+**2. Crear las bases.** En DBeaver (o tu cliente de PostgreSQL), conéctate a `localhost:5432`, base
+`postgres`, como administrador (`pbl`/`pbl` con Docker, `postgres` si lo instalaste) y ejecuta
+como script:
 
 ```sql
--- Solo si instalaste PostgreSQL. Con Docker no la ejecutes: pbl ya existe.
+-- Solo si instalaste PostgreSQL. Con Docker, borra esta línea: pbl ya existe.
 CREATE USER pbl WITH PASSWORD 'pbl';
 
 CREATE DATABASE tienda OWNER pbl;
@@ -56,9 +53,8 @@ CREATE DATABASE tienda_test OWNER pbl;
 
 Si ya preparaste estas bases en una sesión anterior, sáltate este paso.
 
-**3. Cargar los datos.** Crea una conexión como `pbl` a `tienda`, pulsa **Open Query**, pega el
-contenido de `sql/tienda.sql` y ejecútalo todo con Ctrl+Shift+Enter (Cmd+Shift+Enter en macOS);
-repite con una conexión a `tienda_test`. Es el mismo script de abajo. Para volver a los datos
+**3. Cargar los datos.** Conéctate como `pbl` a `tienda` y ejecuta como script el contenido de
+`sql/tienda.sql`; repite en `tienda_test`. Es el mismo script de abajo. Para volver a los datos
 iniciales, ejecútalo otra vez: borra las tablas y las crea de nuevo.
 
 <details>
